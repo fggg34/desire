@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dimo Center — Dhuratë kartë</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #b8974a;
+      --gold-muted: rgba(184, 151, 74, 0.45);
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --text: #1a1a18;
+      --text-muted: #5c5954;
+      --border-subtle: rgba(26, 26, 24, 0.12);
+      --divider-line: rgba(26, 26, 24, 0.2);
+      --quote-watermark: rgba(184, 151, 74, 0.12);
+      --accent-bar-opacity: 0.85;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121210;
+        --surface: #1a1a17;
+        --text: #f2efe8;
+        --text-muted: #a39e94;
+        --border-subtle: rgba(247, 246, 243, 0.12);
+        --divider-line: rgba(247, 246, 243, 0.22);
+        --quote-watermark: rgba(184, 151, 74, 0.08);
+      }
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 36px;
+      font-family: "Jost", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Thin gold framing bars — page level */
+    .page-frame {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gold);
+      opacity: var(--accent-bar-opacity);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .page-frame--top { top: 0; }
+    .page-frame--bottom { bottom: 0; }
+
+    @keyframes cardRise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-wrap {
+      width: 100%;
+      max-width: 460px;
+      animation: cardRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      padding: clamp(28px, 7vw, 40px) clamp(22px, 5vw, 36px);
+    }
+
+    /* Ornament */
+    .ornament {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 0.42em;
+      color: var(--gold);
+      margin: 0 0 20px;
+    }
+
+    /* Brand */
+    .brand {
+      text-align: center;
+    }
+    .brand__name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(1.75rem, 6vw, 2.125rem);
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.15;
+      padding-left: 0.42em;
+    }
+    .brand__tag {
+      margin: 10px 0 0;
+      font-size: 11px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    /* Diamond divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 26px 0;
+      color: var(--gold-muted);
+      font-size: 9px;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--divider-line);
+    }
+    .divider__dia {
+      color: var(--gold);
+      font-size: 10px;
+      line-height: 1;
+      flex-shrink: 0;
+      opacity: 0.95;
+    }
+
+    /* Amount hero */
+    .amount-section {
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .amount-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px 12px;
+    }
+    .amount {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.75rem, 12vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .currency {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      width: 100%;
+      flex-basis: 100%;
+    }
+
+    /* Recipient */
+    .recipient {
+      margin-top: 4px;
+    }
+    .recipient .eyebrow {
+      margin-bottom: 6px;
+    }
+    .recipient__name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      margin: 0;
+      text-align: center;
+    }
+
+    /* Quote block */
+    .quote {
+      margin: 28px 0 26px;
+      position: relative;
+      border: 1px solid var(--border-subtle);
+      padding: 22px 20px 42px;
+      min-height: 88px;
+    }
+    .quote__mark {
+      position: absolute;
+      top: -6px;
+      left: 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--quote-watermark);
+      pointer-events: none;
+      user-select: none;
+    }
+    .quote__body {
+      position: relative;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      letter-spacing: 0.03em;
+      margin: 0;
+      padding-top: 4px;
+      text-align: center;
+      color: var(--text);
+    }
+    .quote__sender {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      font-family: "Jost", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    /* Code */
+    .code-section {
+      text-align: center;
+    }
+    .code-head {
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      color: var(--text-muted);
+    }
+    .code-box {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--gold);
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .code-value {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 12px 12px 16px;
+      font-family: "Jost", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-align: left;
+      word-break: break-all;
+      color: var(--text);
+    }
+    .copy-wrap {
+      border-left: 1px solid var(--gold);
+      flex-shrink: 0;
+      display: flex;
+    }
+    .copy-btn {
+      width: 48px;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .copy-btn:hover {
+      background: color-mix(in srgb, var(--gold) 12%, transparent);
+    }
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -4px;
+    }
+    .copy-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .copy-btn[data-copied="1"] svg.copy-ico {
+      display: none;
+    }
+    .copy-btn svg.check-ico {
+      display: none;
+      color: var(--gold);
+    }
+    .copy-btn[data-copied="1"] svg.check-ico {
+      display: block;
+    }
+
+    .code-hint {
+      margin: 14px auto 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    /* Footer */
+    .foot {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 10px;
+    }
+    .foot__brand {
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .foot__ref {
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Small screen tweaks */
+    @media (max-width: 380px) {
+      .amount-row {
+        flex-direction: column;
+      }
+      .currency {
+        width: auto;
+        flex-basis: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame page-frame--top" aria-hidden="true"></div>
+  <div class="page-frame page-frame--bottom" aria-hidden="true"></div>
+
+  <!--
+    Replaceable tokens (Mustache-style for documentation):
+    {{recipient_name}} {{amount}} {{currency}} {{gift_code}} {{message}}
+    {{sender_name}} {{order_ref}}
+  -->
+
+  <main class="card-wrap">
+    <article class="card" aria-label="Gift card">
+      <p class="ornament" aria-hidden="true">— ✦ —</p>
+
+      <header class="brand">
+        <h1 class="brand__name">Dimo Center</h1>
+        <p class="brand__tag">Parfumeri · Since 1997</p>
+      </header>
+
+      <div class="divider" aria-hidden="true"><span class="divider__dia">◆</span></div>
+
+      <section class="amount-section" aria-labelledby="gift-label">
+        <p id="gift-label" class="eyebrow">Një dhuratë për ju</p>
+        <div class="amount-row">
+          <span class="amount">{{amount}}</span>
+          <span class="currency">{{currency}}</span>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span class="divider__dia">◆</span></div>
+
+      <section class="recipient" aria-labelledby="for-label">
+        <p id="for-label" class="eyebrow">Për</p>
+        <p class="recipient__name">{{recipient_name}}</p>
+      </section>
+
+      <figure class="quote">
+        <span class="quote__mark" aria-hidden="true">“</span>
+        <blockquote class="quote__body">{{message}}</blockquote>
+        <figcaption class="quote__sender">{{sender_name}}</figcaption>
+      </figure>
+
+      <section class="code-section" aria-labelledby="code-heading">
+        <h2 id="code-heading" class="code-head">Kodi i dhuratës</h2>
+        <div class="code-box">
+          <div id="gift-code-value" class="code-value">{{gift_code}}</div>
+          <span class="copy-wrap">
+            <button
+              type="button"
+              class="copy-btn"
+              id="copy-btn"
+              title="Copy code"
+              aria-label="Copy gift code"
+            >
+              <svg class="copy-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 7V5c0-1.1.9-2 2-2h8a2 2 0 012 2v10a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V9a2 2 0 00-2-2H8z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="check-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </span>
+        </div>
+        <p class="code-hint">Vendosni kodin në shportë gjatë pagesës</p>
+      </section>
+
+      <footer class="foot">
+        <span class="foot__brand">dimocenter.al</span>
+        <span class="foot__ref">Porosia {{order_ref}}</span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-btn');
+      var codeEl = document.getElementById('gift-code-value');
+      if (!btn || !codeEl) return;
+      var resetTimer;
+
+      btn.addEventListener('click', function () {
+        var text = codeEl.textContent.trim();
+        if (!text) return;
+
+        function okay() {
+          btn.setAttribute('data-copied', '1');
+          btn.setAttribute('aria-label', 'Copied');
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.removeAttribute('data-copied');
+            btn.setAttribute('aria-label', 'Copy gift code');
+          }, 2400);
+        }
+
+        function fail() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            okay();
+          } catch (_) {}
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(okay).catch(fail);
+        } else {
+          fail();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

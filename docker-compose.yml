@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: dimo_store
+    ports:
+      - "3306:3306"
+    volumes:
+      - dimo_mysql_data:/var/lib/mysql
+
+volumes:
+  dimo_mysql_data:

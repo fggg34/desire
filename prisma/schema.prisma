@@ -1,0 +1,613 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+/// Storefront customer (NextAuth)
+model User {
+  id                 String               @id @default(cuid())
+  email              String               @unique
+  passwordHash       String
+  name               String?
+  phone              String?
+  gender             String?
+  birthday           DateTime?            @db.Date
+  /// Whether the user has opted in to marketing emails (newsletter, promos).
+  marketingOptIn     Boolean              @default(false)
+  /// Store credit from completed orders (ALL / Lek); whole-number amounts enforced in app logic.
+  cashbackBalance    Float                @default(0)
+  /// Remaining gift-card value (ALL / Lek) after partial redemption or surplus credit.
+  giftCardBalanceLek Float                @default(0)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  orders             Order[]
+  addresses          Address[]
+  passwordResetTokens PasswordResetToken[]
+  reviews            ProductReview[]
+  cashbackTransactions CashbackTransaction[]
+  giftCardBalanceTransactions GiftCardBalanceTransaction[]
+}
+
+/// Customer address book entry (distinct from per-order shipping address)
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName   String
+  phone      String?
+  street     String
+  city       String
+  state      String
+  postcode   String
+  country    String
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+}
+
+/// Single-use password reset token (storefront customers)
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  /// Null for guest (COD) checkouts
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  status          String      @default("pending")
+  paymentMethod   String      @default("COD")
+  /// Sum of line items (after product-level promos), before order-level coupon
+  subtotal        Float
+  shipping        Float       @default(0)
+  tax             Float       @default(0)
+  /// Order-level coupon code (uppercase) applied at checkout, if any
+  couponCode      String?
+  /// Currency amount deducted from subtotal by coupon (not including product % promos)
+  couponDiscount  Float       @default(0)
+  /// Logged-in first-order promotion: % off merchandise (stored amount), 0 for guests or repeat orders
+  firstOrderDiscount Float    @default(0)
+  /// Cashback discount applied to this checkout (ALL), deducted from user.cashbackBalance at place-order.
+  cashbackUsed    Float       @default(0)
+  /// Cashback earned from this order once marked completed/delivered (5% of order total, floored).
+  cashbackEarned  Float       @default(0)
+  /// When true, earn logic has already run for this order (idempotent; prevents double credit).
+  cashbackCreditProcessed Boolean @default(false)
+  /// Lek moved to store cashback when a gift card face value exceeded the amount applied to this order (logged-in only).
+  giftCardSurplusCashbackLek Float @default(0)
+  /// Gift-card wallet balance applied at checkout (ALL), deducted from user.giftCardBalanceLek.
+  giftCardBalanceUsed Float @default(0)
+  total           Float
+  shippingAddress Json
+  billingAddress  Json?
+  notes           String?     @db.Text
+  /// Customer marked checkout as a gift order (wrapping / card message).
+  isGiftOrder     Boolean     @default(false)
+  giftMessage     String?     @db.Text
+  trackingNumber  String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items                OrderItem[]
+  /// Gift cards created when this order’s gift-card products are fulfilled (purchase).
+  issuedGiftCards      GiftCard[] @relation("GiftCardIssuingOrder")
+  /// Gift cards whose balance was applied as a discount on this checkout (redemption).
+  giftCardRedemptions  GiftCard[] @relation("GiftCardRedemptionOrder")
+  cashbackTransactions CashbackTransaction[]
+  giftCardBalanceTransactions GiftCardBalanceTransaction[]
+}
+
+/// Ledger: gift-card wallet credits (surplus) or spend at checkout.
+model GiftCardBalanceTransaction {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// GIFT_CARD_SURPLUS | SPENT
+  type         String
+  amountLek    Float
+  balanceAfter Float
+  orderId      String?
+  order        Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([orderId])
+}
+
+/// Ledger: cashback earned (completed orders) or spent at checkout.
+model CashbackTransaction {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// EARNED | SPENT | GIFT_CARD_SURPLUS
+  type         String
+  amountLek    Float
+  balanceAfter Float
+  orderId      String?
+  order        Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([orderId])
+}
+
+/// Checkout coupon codes (percentage off merchandise subtotal)
+model Coupon {
+  id               String   @id @default(cuid())
+  code             String   @unique
+  discountPercent  Float
+  expiryDate       DateTime
+  isActive         Boolean  @default(true)
+  /// If non-empty, discount applies only to cart lines whose product brand is in this list (include wins over exclude).
+  includedBrandIds Json     @default("[]")
+  /// If non-empty and included is empty, discount applies to all brands except these.
+  excludedBrandIds Json     @default("[]")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model OrderItem {
+  id            String     @id @default(cuid())
+  orderId       String
+  order         Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId     String
+  productName   String
+  variantId     String?
+  variantLabel  String?
+  sku           String?
+  quantity      Int
+  unitPrice     Float
+  lineTotal     Float
+  image         String     @default("")
+  /// Filled only when the line is a gift-card product. Shape:
+  /// { firstName, lastName, phone, email?, message? }
+  giftRecipient Json?
+  giftCards     GiftCard[]
+}
+
+/// Issued when an order with gift-card products is marked paid/completed (one row per unit).
+model GiftCard {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  orderId     String
+  order       Order     @relation("GiftCardIssuingOrder", fields: [orderId], references: [id], onDelete: Cascade)
+  orderItemId String
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  productId   String
+  /// 0-based index within the order line (0 .. quantity-1)
+  unitIndex   Int
+  amount      Float
+  isActivated Boolean   @default(false)
+  emailSentAt DateTime?
+  /// When set, the code was consumed as a one-time checkout discount on `redeemedOrder`.
+  redeemedAt      DateTime?
+  redeemedOrderId String?
+  redeemedOrder   Order?    @relation("GiftCardRedemptionOrder", fields: [redeemedOrderId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([orderItemId, unitIndex])
+  @@index([orderId])
+  @@index([code])
+  @@index([redeemedOrderId])
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?   @db.Text
+  /// Logo / thumbnail (admin list, cards)
+  image       String?
+  /// Large image on the brand single page (right column)
+  pageImage   String?
+  website     String?
+  products    Product[]
+  promotionIncludes PromotionIncludedBrand[]
+  promotionExcludes PromotionExcludedBrand[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String?    @db.Text
+  image       String?
+  parentId    String?
+  parent      Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Category[] @relation("CategoryTree")
+  products    Product[]
+  promotionExclusions PromotionExcludedCategory[]
+  promotionIncludes   PromotionIncludedCategory[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Attribute {
+  id    String          @id @default(cuid())
+  name  String
+  slug  String          @unique
+  type  String
+  terms AttributeTerm[]
+}
+
+model AttributeTerm {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String
+  attributeId String
+  attribute   Attribute @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+
+  @@unique([attributeId, slug])
+}
+
+model Product {
+  id               String              @id @default(cuid())
+  slug             String              @unique
+  name             String
+  description      String              @db.Text
+  shortDescription String              @db.Text
+  sku              String?             @unique
+  type             String
+  price            Float
+  salePrice        Float?
+  stock            Int                 @default(0)
+  manageStock      Boolean             @default(true)
+  backorders       String              @default("disallow")
+  brandId          String?
+  brand            Brand?              @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  categories       Category[]
+  productAttrs     Json?
+  image            String
+  gallery          Json                @default("[]")
+  howToUse         String?             @db.Text
+  topNotes         String?             @db.Text
+  middleNotes      String?             @db.Text
+  baseNotes        String?             @db.Text
+  /// When true, storefront shows `ingredients` instead of the fragrance note pyramid.
+  showIngredients  Boolean             @default(false)
+  ingredients      String?             @db.Text
+  tags             Json                @default("[]")
+  isNew            Boolean             @default(false)
+  isBestseller     Boolean             @default(false)
+  /// Digital gift card — codes emailed when order is paid/completed
+  isGiftCard       Boolean             @default(false)
+  /// Optional storefront copy for gift card hero + ritual (JSON; see `lib/gift-card-pdp.ts`)
+  giftCardPdp      Json?
+  /// draft = hidden from storefront; published = visible
+  status           String              @default("published")
+  variations       ProductVariation[]
+  promotionProducts PromotionProduct[]
+  reviews          ProductReview[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+}
+
+/// Customer product review (1 per user per product)
+model ProductReview {
+  id         String   @id @default(cuid())
+  productId  String
+  /// Set for storefront customer reviews; null for admin-added reviews.
+  userId     String?
+  /// Display name for admin-added reviews (no linked customer account).
+  authorName String?
+  /// Star rating, 1–5
+  rating     Int
+  title      String?
+  body       String?  @db.Text
+  /// Whether the review is visible on the storefront. Admins can hide abuse.
+  approved   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, userId])
+  @@index([productId])
+  @@index([userId])
+}
+
+model Promotion {
+  id                   String                       @id @default(cuid())
+  name                 String
+  discountPercent      Float
+  isActive             Boolean                      @default(true)
+  validFrom            DateTime?
+  validUntil           DateTime?
+  createdAt            DateTime                     @default(now())
+  updatedAt            DateTime                     @updatedAt
+  includedProducts     PromotionProduct[]
+  includedCategories   PromotionIncludedCategory[]
+  includedBrands       PromotionIncludedBrand[]
+  excludedCategories   PromotionExcludedCategory[]
+  excludedBrands       PromotionExcludedBrand[]
+}
+
+model PromotionProduct {
+  promotionId String
+  productId   String
+  promotion   Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([promotionId, productId])
+  @@index([productId])
+}
+
+model PromotionExcludedCategory {
+  promotionId String
+  categoryId  String
+  promotion   Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([promotionId, categoryId])
+  @@index([categoryId])
+}
+
+model PromotionIncludedCategory {
+  promotionId String
+  categoryId  String
+  promotion   Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([promotionId, categoryId])
+  @@index([categoryId])
+}
+
+model PromotionIncludedBrand {
+  promotionId String
+  brandId     String
+  promotion   Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  brand       Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@id([promotionId, brandId])
+  @@index([brandId])
+}
+
+model PromotionExcludedBrand {
+  promotionId String
+  brandId     String
+  promotion   Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  brand       Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@id([promotionId, brandId])
+  @@index([brandId])
+}
+
+model ProductVariation {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku        String?
+  label      String?
+  price      Float
+  salePrice  Float?
+  stock      Int      @default(1)
+  attributes Json
+}
+
+/// Homepage hero carousel (managed in Admin → Homepage)
+model HeroSlide {
+  id        String   @id @default(cuid())
+  sortOrder Int      @default(0)
+  /// Background image (also used as video poster when `videoUrl` is set)
+  image     String
+  /// Optional MP4/WebM URL — when set, plays instead of the static image
+  videoUrl  String?  @db.VarChar(2048)
+  /// Optional smaller/cropped image for viewports below `md` (overrides desktop video on mobile when set without `mobileVideoUrl`)
+  mobileImage    String?  @db.Text
+  /// Optional mobile-only background video (below `md`); when empty, see storefront fallback rules
+  mobileVideoUrl String?  @db.VarChar(2048)
+  alt       String   @default("")
+  title     String
+  subtitle  String   @db.Text
+  href      String   @default("/")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+/// Generic homepage content sections keyed by a slug (e.g. "unique-scents").
+/// `data` holds the section-specific config so new sections can be added
+/// without migrating new columns every time.
+model HomepageSectionConfig {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  enabled   Boolean  @default(true)
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Singleton storefront settings (single row: id = 1).
+model SiteSettings {
+  id            Int      @id @default(autoincrement())
+  logoUrl       String?  @db.VarChar(2048)
+  /// Browser tab icon (favicon). ICO, PNG, or SVG recommended.
+  faviconUrl    String?  @db.VarChar(2048)
+  /// Receives new-order notification emails (SMTP). Falls back to ORDER_NOTIFY_EMAIL env if unset.
+  orderNotifyEmail String? @db.VarChar(320)
+  announcements Json?
+  navigation    Json?
+  /// When true, the storefront header shows a gift-card shortcut (if a published gift card exists).
+  showGiftCardInNav Boolean @default(true)
+  /// Footer: newsletter copy, link columns, bottom bar (social + agency). See `lib/footer-config`.
+  footer        Json?
+  /// Archive filter UI: section order, hidden sections, attribute order, hidden attribute slugs. See `lib/catalog-facet-config`.
+  catalogFacetConfig Json?
+  /// First-order 10% discount exclusions: `{ excludedBrandIds: string[], excludedProductSlugs: string[] }`.
+  firstOrderExclusions Json?
+  /// Copy for post-login first-order welcome popup + "Learn more" modal (admin-editable). See `lib/first-order-login-popup-config`.
+  firstOrderLoginPopup Json?
+  /// Candle gift-set promo: eligible product IDs, bundle price, required quantity. See `lib/candle-gift-set-config`.
+  candleGiftSet Json?
+  updatedAt     DateTime @updatedAt
+}
+
+/// CMS static pages (about, contact, stores, etc.) managed in Admin.
+model Page {
+  id                 String   @id @default(cuid())
+  title              String
+  slug               String   @unique
+  content            String   @db.LongText
+  /// JSON blobs for fixed storefront templates (shipping, payment, faq, blog landing). HTML pages ignore this.
+  structuredContent  Json?
+  metaTitle          String?
+  metaDescription    String?  @db.Text
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+/// Blog articles managed from Admin -> Blogs.
+model BlogCategory {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  posts     BlogPost[]
+}
+
+/// Free-form labels for blog posts (many-to-many).
+model BlogTag {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  posts     BlogPost[]
+}
+
+model BlogPost {
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  excerpt         String?        @db.Text
+  content         String         @db.LongText
+  coverImage      String?        @db.VarChar(2048)
+  published       Boolean        @default(true)
+  publishedAt     DateTime?
+  metaTitle       String?
+  metaDescription String?        @db.Text
+  metaImage       String?        @db.VarChar(2048)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  categoryId      String?
+  category        BlogCategory?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags            BlogTag[]
+
+  @@index([published, publishedAt])
+  @@index([categoryId])
+}
+
+/// Emails collected from the storefront newsletter form (and similar sources).
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  /// BCP-47 / short code when known (e.g. en, sq)
+  locale    String?  @db.VarChar(10)
+  /// e.g. footer, checkout
+  source    String   @default("footer")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Editable static storefront copy. Keys match `lib/i18n/string-catalog` entries; locale = BCP-47 (e.g. en, sq).
+model StorefrontTranslation {
+  id        String   @id @default(cuid())
+  key       String   @db.VarChar(120)
+  locale    String   @db.VarChar(10)
+  value     String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([key, locale])
+  @@index([locale])
+  @@index([key])
+}
+
+/// PR Box / influencer application submissions from `/influencer`.
+model InfluencerApplication {
+  id                   String   @id @default(cuid())
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  status               String   @default("pending")
+  fullName             String
+  email                String
+  phone                String
+  city                 String?
+  age                  Int?
+  profession           String?
+  instagramUrl         String
+  tiktokUrl            String
+  youtubeUrl           String?
+  websiteUrl           String?
+  instagramFollowers   Int?
+  instagramReelsViews  Int?
+  instagramStoryViews  Int?
+  instagramAvgLikes    Int?
+  instagramAvgComments Int?
+  tiktokFollowers      Int?
+  tiktokAvgViews       Int?
+  tiktokEngagement     String?
+  screenshotPaths      Json     @default("[]")
+  audienceFemalePct    Int?
+  audienceMalePct      Int?
+  audienceAgeGroups    Json     @default("[]")
+  audienceTopCountries String?
+  contentCategories    Json     @default("[]")
+  pastBrands           String?  @db.Text
+  collabLink1          String?
+  collabLink2          String?
+  collabLink3          String?
+  perfume1             String?
+  perfume2             String?
+  perfume3             String?
+  prBoxWilling         String?
+  contentTypes         Json     @default("[]")
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+/// Editable outbound email copy. `emailType` + `key` are defined in `lib/i18n/email-string-catalog`.
+/// Runtime locale is `EMAIL_CONTENT_LOCALE` (en or sq), default en.
+model EmailTranslation {
+  id         String   @id @default(cuid())
+  emailType  String   @db.VarChar(64)
+  key        String   @db.VarChar(160)
+  locale     String   @db.VarChar(10)
+  value      String   @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([emailType, key, locale])
+  @@index([emailType])
+  @@index([locale])
+}

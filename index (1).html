@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Desire | Coming Soon</title>
+    
+    <meta property="og:title" content="Desire | Coming Soon">
+    <meta property="og:description" content="Something irresistible is coming soon. A new destination for passion, intimacy, and pleasure.">
+    <meta property="og:image" content="https://desire.al/og-image.png">
+    <meta property="og:url" content="https://desire.al">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep-black: #030000;
+            --bg-velvet-crimson: #2a0004; 
+            --text-main: #ffffff;
+            --text-muted: #ffb3b3;
+            --hot-red: #cc002c; 
+            --hot-red-glow: rgba(204, 0, 44, 0.7);
+            --hot-orange: #ff4500; 
+            --warm-gold: #d4af37; 
+            --font-logo: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep-black);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* Ambient breathing background to mimic a slow heartbeat */
+        .ambient-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at center, var(--bg-velvet-crimson) 0%, transparent 55%),
+                radial-gradient(circle at center, rgba(150, 0, 10, 0.3) 0%, transparent 70%);
+            z-index: 1;
+            animation: ambientPulse 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes ambientPulse {
+            0% { opacity: 0.6; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Floating Background Hearts */
+        .hearts-container {
+            position: absolute;
+            top: 0; left: 0; 
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none; 
+        }
+
+        .pulse-heart {
+            position: absolute;
+            fill: url(#flame-gradient);
+            opacity: 0;
+            filter: drop-shadow(0 0 15px var(--hot-red));
+            animation: heartFadePulse 8s infinite ease-in-out;
+        }
+
+        @keyframes heartFadePulse {
+            0% { transform: scale(0.8) translateY(0); opacity: 0; }
+            50% { transform: scale(1.3) translateY(-25px); opacity: 0.15; } 
+            100% { transform: scale(0.8) translateY(-50px); opacity: 0; }
+        }
+
+        .heart-1 { top: 20%; left: 15%; width: 45px; animation-delay: 0s; animation-duration: 9s; }
+        .heart-2 { top: 65%; left: 85%; width: 70px; animation-delay: 2s; animation-duration: 11s; }
+        .heart-3 { top: 75%; left: 12%; width: 35px; animation-delay: 4.5s; animation-duration: 8s; }
+        .heart-4 { top: 25%; left: 78%; width: 50px; animation-delay: 1.5s; animation-duration: 10s; }
+        .heart-5 { top: 80%; left: 50%; width: 40px; animation-delay: 6s; animation-duration: 9s; }
+        .heart-6 { top: 10%; left: 45%; width: 60px; animation-delay: 3.5s; animation-duration: 12s; }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        /* Glowing, pulsing logo */
+        .logo {
+            font-family: var(--font-logo);
+            font-size: 5.5rem;
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: 6px; 
+            background: linear-gradient(135deg, var(--hot-red), var(--warm-gold), var(--hot-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: textGlowPulse 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes textGlowPulse {
+            0% { text-shadow: 0px 4px 20px rgba(255, 0, 51, 0.2); }
+            100% { text-shadow: 0px 4px 45px rgba(255, 0, 51, 0.8), 0 0 15px rgba(255, 69, 0, 0.4); }
+        }
+
+        /* Main Passion Heart Icon */
+        .passion-icon {
+            width: 32px;
+            height: 32px;
+            fill: url(#flame-gradient);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px var(--hot-red-glow));
+            animation: floatFade 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatFade {
+            0% { transform: translateY(0px) scale(0.95); opacity: 0.7; }
+            100% { transform: translateY(-5px) scale(1.05); opacity: 1; filter: drop-shadow(0 0 20px var(--hot-orange)); }
+        }
+
+        .headline {
+            font-family: var(--font-logo);
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .subheadline {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-weight: 300;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-box span:first-child {
+            font-family: var(--font-logo);
+            font-size: 3.2rem;
+            color: var(--hot-red);
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+            transition: text-shadow 0.4s ease;
+        }
+
+        .time-box:hover span:first-child {
+            text-shadow: 0 0 35px var(--hot-orange), 0 0 10px #fff;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+
+        .newsletter {
+            margin-bottom: 50px;
+        }
+
+        .newsletter p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            color: var(--text-muted);
+        }
+
+        .subscribe-form {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .subscribe-form input {
+            padding: 18px 20px;
+            background: rgba(10, 0, 0, 0.6);
+            border: 1px solid rgba(204, 0, 44, 0.3);
+            border-right: none;
+            color: #fff;
+            outline: none;
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: 16px; 
+            transition: all 0.4s ease;
+        }
+
+        .subscribe-form input:focus {
+            background: rgba(20, 0, 0, 0.9);
+            border-color: var(--hot-red);
+            box-shadow: inset 0 0 20px rgba(204, 0, 44, 0.4);
+        }
+
+        .subscribe-form button {
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #800018, var(--hot-red));
+            color: #fff;
+            border: none;
+            font-family: var(--font-body);
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscribe-form button:hover {
+            background: linear-gradient(135deg, var(--hot-red), var(--hot-orange));
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.7);
+            text-shadow: 0 0 5px #fff;
+        }
+
+        /* Footer & Social Icons */
+        footer {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            color: var(--text-muted);
+            transition: all 0.4s ease;
+        }
+
+        .social-icons svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            transition: all 0.4s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--hot-orange);
+            transform: translateY(-3px);
+            filter: drop-shadow(0 5px 15px var(--hot-red));
+        }
+
+        footer a.contact-link {
+            color: var(--hot-red);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.4s, text-shadow 0.4s;
+        }
+
+        footer a.contact-link:hover {
+            color: var(--hot-orange);
+            text-shadow: 0 0 15px var(--hot-orange);
+        }
+
+        /* Sequential Fade-in Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeInUp 1.2s forwards ease-out;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.5s; }
+        .delay-3 { animation-delay: 0.8s; }
+        .delay-4 { animation-delay: 1.1s; }
+        .delay-5 { animation-delay: 1.4s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .logo { font-size: 3.8rem; letter-spacing: 4px; }
+            .headline { font-size: 1.4rem; }
+            .countdown { gap: 15px; }
+            .time-box span:first-child { font-size: 2.4rem; }
+            .subscribe-form { flex-direction: column; gap: 15px; box-shadow: none; }
+            .subscribe-form input { border: 1px solid rgba(204, 0, 44, 0.4); border-radius: 4px; }
+            .subscribe-form button { border-radius: 4px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+      <linearGradient id="flame-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#cc002c" />
+        <stop offset="100%" stop-color="#ff4500" />
+      </linearGradient>
+    </svg>
+
+    <div class="ambient-glow"></div>
+
+    <div class="hearts-container">
+        <svg class="pulse-heart heart-1" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="pulse-heart heart-2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="pulse-heart heart-3" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="pulse-heart heart-4" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="pulse-heart heart-5" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="pulse-heart heart-6" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+    
+    <main class="container">
+        
+        <header class="fade-in delay-1">
+            <svg class="passion-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <h1 class="logo">Desire</h1>
+        </header>
+
+        <section class="content fade-in delay-2">
+            <h2 class="headline">Something irresistible is coming soon.</h2>
+            <p class="subheadline">Desire is preparing a new destination for passion, intimacy, and pleasure. Stay tuned.</p>
+        </section>
+
+        <section class="countdown fade-in delay-3">
+            <div class="time-box">
+                <span id="days">00</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <span class="label">Minutes</span>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </section>
+
+        <section class="newsletter fade-in delay-4">
+            <p>Be the first to experience Desire.</p>
+            <form action="save_email.php" method="POST" class="subscribe-form">
+                <input type="email" name="email" placeholder="Enter your email address" required>
+                <button type="submit" id="submitBtn">Notify Me</button>
+            </form>
+        </section>
+
+        <footer class="fade-in delay-5">
+            <p>For partnerships and inquiries: <a href="mailto:sales@desire.al" class="contact-link">sales@desire.al</a></p>
+            
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="#" aria-label="X (Twitter)">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                    </svg>
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        if(urlParams.get('status') === 'success') {
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = 'Subscribed!';
+            btn.style.background = 'linear-gradient(135deg, var(--warm-gold), var(--hot-orange))';
+            btn.style.boxShadow = '0 0 30px rgba(212, 175, 55, 0.7)';
+            btn.style.color = '#000';
+            btn.style.fontWeight = '700';
+        }
+
+        const launchDate = new Date(2026, 3, 12, 23, 59).getTime(); 
+
+        const updateTimer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(updateTimer);
+                document.querySelector(".countdown").innerHTML = "<h2 style='font-family: var(--font-logo); color: var(--hot-red); font-size: 2.5rem; font-style: italic; text-shadow: 0 0 30px var(--hot-red);'>The wait is over.</h2>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+.coming-soon {
+  --bg-deep-black: #030000;
+  --bg-velvet-crimson: #2a0004;
+  --text-main: #ffffff;
+  --text-muted: #ffb3b3;
+  --hot-red: #cc002c;
+  --hot-red-glow: rgba(204, 0, 44, 0.7);
+  --hot-orange: #ff4500;
+  --warm-gold: #d4af37;
+  --font-logo: var(--font-playfair), 'Playfair Display', serif;
+  --font-body: var(--font-poppins), 'Poppins', sans-serif;
+
+  box-sizing: border-box;
+  background-color: var(--bg-deep-black);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.coming-soon *,
+.coming-soon *::before,
+.coming-soon *::after {
+  box-sizing: border-box;
+}
+
+.coming-soon .ambient-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at center, var(--bg-velvet-crimson) 0%, transparent 55%),
+    radial-gradient(circle at center, rgba(150, 0, 10, 0.3) 0%, transparent 70%);
+  z-index: 1;
+  animation: csAmbientPulse 6s infinite alternate ease-in-out;
+}
+
+@keyframes csAmbientPulse {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+
+.coming-soon .hearts-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.coming-soon .pulse-heart {
+  position: absolute;
+  fill: url(#flame-gradient);
+  opacity: 0;
+  filter: drop-shadow(0 0 15px var(--hot-red));
+  animation: csHeartFadePulse 8s infinite ease-in-out;
+}
+
+@keyframes csHeartFadePulse {
+  0% { transform: scale(0.8) translateY(0); opacity: 0; }
+  50% { transform: scale(1.3) translateY(-25px); opacity: 0.15; }
+  100% { transform: scale(0.8) translateY(-50px); opacity: 0; }
+}
+
+.coming-soon .heart-1 { top: 20%; left: 15%; width: 45px; animation-delay: 0s; animation-duration: 9s; }
+.coming-soon .heart-2 { top: 65%; left: 85%; width: 70px; animation-delay: 2s; animation-duration: 11s; }
+.coming-soon .heart-3 { top: 75%; left: 12%; width: 35px; animation-delay: 4.5s; animation-duration: 8s; }
+.coming-soon .heart-4 { top: 25%; left: 78%; width: 50px; animation-delay: 1.5s; animation-duration: 10s; }
+.coming-soon .heart-5 { top: 80%; left: 50%; width: 40px; animation-delay: 6s; animation-duration: 9s; }
+.coming-soon .heart-6 { top: 10%; left: 45%; width: 60px; animation-delay: 3.5s; animation-duration: 12s; }
+
+.coming-soon .container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+.coming-soon .logo {
+  font-family: var(--font-logo);
+  font-size: 5.5rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 6px;
+  background: linear-gradient(135deg, var(--hot-red), var(--warm-gold), var(--hot-red));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  animation: csTextGlowPulse 4s infinite alternate ease-in-out;
+}
+
+@keyframes csTextGlowPulse {
+  0% { text-shadow: 0 4px 20px rgba(255, 0, 51, 0.2); }
+  100% { text-shadow: 0 4px 45px rgba(255, 0, 51, 0.8), 0 0 15px rgba(255, 69, 0, 0.4); }
+}
+
+.coming-soon .passion-icon {
+  width: 32px;
+  height: 32px;
+  fill: url(#flame-gradient);
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 10px var(--hot-red-glow));
+  animation: csFloatFade 3s infinite alternate ease-in-out;
+}
+
+@keyframes csFloatFade {
+  0% { transform: translateY(0) scale(0.95); opacity: 0.7; }
+  100% { transform: translateY(-5px) scale(1.05); opacity: 1; filter: drop-shadow(0 0 20px var(--hot-orange)); }
+}
+
+.coming-soon .headline {
+  font-family: var(--font-logo);
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.coming-soon .subheadline {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 50px;
+  font-weight: 300;
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.coming-soon .countdown {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.coming-soon .time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.coming-soon .time-box span:first-child {
+  font-family: var(--font-logo);
+  font-size: 3.2rem;
+  color: var(--hot-red);
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+  transition: text-shadow 0.4s ease;
+}
+
+.coming-soon .time-box:hover span:first-child {
+  text-shadow: 0 0 35px var(--hot-orange), 0 0 10px #fff;
+}
+
+.coming-soon .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #fff;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+.coming-soon .countdown-ended {
+  font-family: var(--font-logo);
+  color: var(--hot-red);
+  font-size: 2.5rem;
+  font-style: italic;
+  text-shadow: 0 0 30px var(--hot-red);
+}
+
+.coming-soon .newsletter {
+  margin-bottom: 50px;
+}
+
+.coming-soon .newsletter p {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  color: var(--text-muted);
+}
+
+.coming-soon .subscribe-form {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.coming-soon .subscribe-form input {
+  padding: 18px 20px;
+  background: rgba(10, 0, 0, 0.6);
+  border: 1px solid rgba(204, 0, 44, 0.3);
+  border-right: none;
+  color: #fff;
+  outline: none;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition: all 0.4s ease;
+}
+
+.coming-soon .subscribe-form input:focus {
+  background: rgba(20, 0, 0, 0.9);
+  border-color: var(--hot-red);
+  box-shadow: inset 0 0 20px rgba(204, 0, 44, 0.4);
+}
+
+.coming-soon .subscribe-form button {
+  padding: 18px 30px;
+  background: linear-gradient(135deg, #800018, var(--hot-red));
+  color: #fff;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  white-space: nowrap;
+}
+
+.coming-soon .subscribe-form button:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--hot-red), var(--hot-orange));
+  box-shadow: 0 0 30px rgba(255, 69, 0, 0.7);
+  text-shadow: 0 0 5px #fff;
+}
+
+.coming-soon .subscribe-form button:disabled {
+  cursor: default;
+}
+
+.coming-soon .subscribe-form button.subscribed {
+  background: linear-gradient(135deg, var(--warm-gold), var(--hot-orange));
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
+  color: #000;
+  font-weight: 700;
+}
+
+.coming-soon footer {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.coming-soon .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.coming-soon .social-icons a {
+  display: inline-block;
+  color: var(--text-muted);
+  transition: all 0.4s ease;
+}
+
+.coming-soon .social-icons svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.coming-soon .social-icons a:hover {
+  color: var(--hot-orange);
+  transform: translateY(-3px);
+  filter: drop-shadow(0 5px 15px var(--hot-red));
+}
+
+.coming-soon .contact-link {
+  color: var(--hot-red);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.4s, text-shadow 0.4s;
+}
+
+.coming-soon .contact-link:hover {
+  color: var(--hot-orange);
+  text-shadow: 0 0 15px var(--hot-orange);
+}
+
+.coming-soon .fade-in {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: csFadeInUp 1.2s forwards ease-out;
+}
+
+.coming-soon .delay-1 { animation-delay: 0.2s; }
+.coming-soon .delay-2 { animation-delay: 0.5s; }
+.coming-soon .delay-3 { animation-delay: 0.8s; }
+.coming-soon .delay-4 { animation-delay: 1.1s; }
+.coming-soon .delay-5 { animation-delay: 1.4s; }
+
+@keyframes csFadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .coming-soon .logo { font-size: 3.8rem; letter-spacing: 4px; }
+  .coming-soon .headline { font-size: 1.4rem; }
+  .coming-soon .countdown { gap: 15px; }
+  .coming-soon .time-box span:first-child { font-size: 2.4rem; }
+  .coming-soon .subscribe-form { flex-direction: column; gap: 15px; box-shadow: none; }
+  .coming-soon .subscribe-form input { border: 1px solid rgba(204, 0, 44, 0.4); border-radius: 4px; }
+  .coming-soon .subscribe-form button { border-radius: 4px; }
+}

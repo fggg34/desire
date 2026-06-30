@@ -1,0 +1,841 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Core palette: crisp white, near-black, warm beige accent */
+  --background: oklch(0.99 0.003 75);
+  --foreground: oklch(0.12 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0 0);
+  --primary: oklch(0.14 0 0);
+  --primary-foreground: oklch(0.98 0.002 75);
+  --secondary: oklch(0.96 0.006 75);
+  --secondary-foreground: oklch(0.14 0 0);
+  --muted: oklch(0.95 0.007 75);
+  --muted-foreground: oklch(0.52 0.005 75);
+  --accent: oklch(0.92 0.012 75);
+  --accent-foreground: oklch(0.14 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.88 0.005 75);
+  --input: oklch(0.88 0.005 75);
+  --ring: oklch(0.60 0 0);
+  --radius: 0rem;
+  /* Custom luxury tokens */
+  --announcement: oklch(0.12 0 0);
+  --announcement-foreground: oklch(0.98 0 0);
+  --beige: oklch(0.94 0.014 75);
+  --beige-dark: oklch(0.87 0.018 75);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.99 0.003 75);
+  --sidebar-foreground: oklch(0.12 0 0);
+  --sidebar-primary: oklch(0.14 0 0);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.95 0.007 75);
+  --sidebar-accent-foreground: oklch(0.14 0 0);
+  --sidebar-border: oklch(0.88 0.005 75);
+  --sidebar-ring: oklch(0.60 0 0);
+}
+
+@theme inline {
+  /* Body & UI: Inter (next/font). */
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /*
+   * Display / "serif" stack: Libre Baskerville via next/font.
+   * Only affects `font-serif`, base h1–h6, and any component using font-serif.
+   */
+  --font-serif: var(--font-libre-baskerville), 'Libre Baskerville', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-announcement: var(--announcement);
+  --color-announcement-foreground: var(--announcement-foreground);
+  --color-beige: var(--beige);
+  --color-beige-dark: var(--beige-dark);
+}
+
+@layer base {
+  /*
+   * One step up on the type scale (~12.5%): default 16px → 18px root.
+   * All rem-based text utilities (text-sm, text-base, text-xl, etc.) scale together.
+   */
+  html {
+    font-size: 112.5%;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased leading-relaxed;
+  }
+
+  /* Headings: Libre Baskerville (font-serif) + tighter leading */
+  h1 {
+    @apply font-serif leading-[1.15] tracking-tight;
+  }
+  h2 {
+    @apply font-serif leading-[1.2] tracking-tight;
+  }
+  h3 {
+    @apply font-serif leading-snug tracking-tight;
+  }
+  h4,
+  h5,
+  h6 {
+    @apply font-serif leading-snug;
+  }
+}
+
+@media (min-width: 1000px) {
+  .logo-dimo {
+    width: 300px;
+    height: auto !important;
+    max-height: none;
+  }
+}
+
+/* Brand ticker animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker 28s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Hero slide progress bar: fills from left to right over the autoplay delay */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Footer — agency credit (Impact Studio) */
+.footer-agency-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.footer-agency-link:hover {
+  opacity: 0.88;
+}
+.footer-agency-link svg {
+  height: 1.25rem;
+  width: auto;
+  display: block;
+}
+/* Dark variant for the new light footer surface. */
+.footer-agency-link--dark {
+  color: #1a1a1a;
+}
+.footer-agency-link--dark:hover {
+  color: #490004;
+  opacity: 1;
+}
+
+/*
+ * Product detail — full description HTML from admin (Quill).
+ * Avoid aggressive word-breaking so Albanian (and other) copy wraps at word boundaries.
+ */
+.product-description {
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  text-wrap: pretty;
+  text-rendering: optimizeLegibility;
+}
+.product-description p {
+  margin: 0 0 1.125rem;
+}
+.product-description p:last-child {
+  margin-bottom: 0;
+}
+/* Quill sometimes wraps blocks in bare divs */
+.product-description > div {
+  margin-bottom: 1.125rem;
+}
+.product-description > div:last-child {
+  margin-bottom: 0;
+}
+.product-description strong,
+.product-description b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.product-description em {
+  font-style: italic;
+}
+.product-description a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/*
+ * Blog / CMS HTML (Quill, WordPress import, etc.).
+ * Tailwind preflight removes list markers and padding on ul/ol; `prose` is used in JSX but
+ * @tailwindcss/typography is not in this project, so we restore typography here explicitly.
+ */
+.blog-rich-content {
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  text-rendering: optimizeLegibility;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #3a3633;
+}
+/* Preserve intentional line breaks inside blocks (Enter in editor, <br>, literal \n in <p>). */
+.blog-rich-content p,
+.blog-rich-content blockquote,
+.blog-rich-content td,
+.blog-rich-content th {
+  white-space: pre-line;
+}
+.blog-rich-content h1,
+.blog-rich-content h2,
+.blog-rich-content h3,
+.blog-rich-content h4,
+.blog-rich-content h5,
+.blog-rich-content h6 {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #3a3633;
+}
+.blog-rich-content > h1:first-child,
+.blog-rich-content > h2:first-child,
+.blog-rich-content > h3:first-child,
+.blog-rich-content > h4:first-child,
+.blog-rich-content > h5:first-child,
+.blog-rich-content > h6:first-child {
+  margin-top: 0;
+}
+.blog-rich-content p {
+  margin: 0 0 1.125rem;
+  line-height: 1.75;
+}
+.blog-rich-content p:last-child {
+  margin-bottom: 0;
+}
+.blog-rich-content blockquote {
+  margin: 0 0 1.125rem;
+  padding-left: 1rem;
+  border-left: 3px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+.blog-rich-content blockquote:last-child {
+  margin-bottom: 0;
+}
+/* Quill / CMS sometimes wraps blocks in bare divs */
+.blog-rich-content > div {
+  margin-bottom: 1.125rem;
+}
+.blog-rich-content > div:last-child {
+  margin-bottom: 0;
+}
+/* Restore lists (Tailwind preflight sets list-style: none; padding/margin: 0) */
+.blog-rich-content ul,
+.blog-rich-content ol {
+  margin: 0 0 1.125rem;
+  padding-left: 1.5rem;
+  white-space: normal;
+}
+.blog-rich-content ul {
+  list-style-type: disc;
+}
+.blog-rich-content ol {
+  list-style-type: decimal;
+}
+.blog-rich-content ul ul,
+.blog-rich-content ol ol,
+.blog-rich-content ul ol,
+.blog-rich-content ol ul {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.blog-rich-content li {
+  margin: 0.25rem 0;
+  white-space: normal;
+  word-wrap: break-word;
+}
+.blog-rich-content li > p {
+  margin: 0 0 0.5rem;
+}
+.blog-rich-content li > p:last-child {
+  margin-bottom: 0;
+}
+.blog-rich-content strong,
+.blog-rich-content b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.blog-rich-content em {
+  font-style: italic;
+}
+.blog-rich-content a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.blog-rich-content figure {
+  margin: 0 0 1.125rem;
+}
+.blog-rich-content figure:last-child {
+  margin-bottom: 0;
+}
+.blog-rich-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Discovery Set (moved from styled-jsx to prevent first-paint flash) */
+.ds-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 24px 160px;
+}
+.ds-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+.ds-page-head h1 {
+  font-family: var(--font-playfair-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+.ds-page-head > div:first-child {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.ds-page-head p {
+  font-size: 0.78rem;
+  color: color-mix(in oklab, var(--foreground) 55%, transparent);
+  line-height: 1.6;
+  max-width: 100%;
+  width: 100%;
+}
+.ds-price-block {
+  text-align: right;
+}
+.ds-price-block .amount {
+  font-family: var(--font-playfair-display);
+  font-size: 1.5rem;
+}
+.ds-price-block .label {
+  font-size: 0.68rem;
+  color: color-mix(in oklab, var(--foreground) 50%, transparent);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+.ds-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.ds-prog-label {
+  font-size: 0.72rem;
+  color: color-mix(in oklab, var(--foreground) 60%, transparent);
+  white-space: nowrap;
+}
+.ds-prog-label b {
+  color: var(--foreground);
+}
+.ds-prog-track {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  position: relative;
+}
+.ds-prog-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #c8a96e;
+  transition: width 0.3s ease;
+}
+.ds-prog-dots {
+  display: flex;
+  gap: 5px;
+}
+.ds-prog-dots .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background 0.2s;
+}
+.ds-prog-dots .dot.on {
+  background: #c8a96e;
+}
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ds-groups {
+  display: grid;
+  gap: 20px;
+}
+.ds-brand-group {
+  display: grid;
+  gap: 10px;
+}
+.ds-brand-title {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+.ds-card {
+  background: var(--background);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  text-align: left;
+  transition: background 0.18s;
+  user-select: none;
+}
+.ds-card:hover {
+  background: color-mix(in oklab, var(--background) 85%, #faf9f7);
+}
+.ds-card.selected {
+  background: #f5f1ea;
+}
+.ds-card.locked {
+  pointer-events: none;
+  opacity: 0.38;
+}
+.ds-card.out-of-stock {
+  cursor: not-allowed;
+}
+.ds-card.out-of-stock:hover {
+  background: var(--background);
+}
+.ds-card.out-of-stock .tester-photo,
+.ds-card.out-of-stock .bottle-fallback {
+  opacity: 0.55;
+}
+.ds-card-sold-out,
+.ds-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  border-radius: 999px;
+  padding: 5px 10px;
+  text-align: center;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ds-card-badge--oos {
+  border: 1px solid color-mix(in oklab, #8b3a3a 35%, transparent);
+  background: color-mix(in oklab, #fff 92%, #f6ecec);
+  color: color-mix(in oklab, #8b3a3a 88%, var(--foreground));
+}
+.ds-card-add {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+  background: color-mix(in oklab, var(--background) 94%, #fff);
+  color: color-mix(in oklab, var(--foreground) 72%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--foreground) 8%, transparent);
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
+  pointer-events: none;
+}
+.ds-card:hover .ds-card-add {
+  border-color: #c8a96e;
+  color: #8a6a39;
+  background: #fffdf8;
+  transform: scale(1.04);
+}
+.ds-card.selected .ds-card-add {
+  display: none;
+}
+.ds-card-img {
+  aspect-ratio: 3 / 4;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 0.18s;
+}
+.ds-card.selected .ds-card-img {
+  background: #fff;
+}
+.tester-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.bottle-fallback {
+  width: 56px;
+  height: 72px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  background: color-mix(in oklab, var(--background) 70%, #f3eee4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-playfair-display);
+  font-size: 0.78rem;
+  color: color-mix(in oklab, var(--foreground) 64%, transparent);
+  letter-spacing: 0.08em;
+}
+.check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c8a96e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.18s,
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.check svg {
+  width: 9px;
+  height: 9px;
+  stroke: #fff;
+  stroke-width: 2.8;
+  fill: none;
+}
+.ds-card.selected .check {
+  opacity: 1;
+  transform: scale(1);
+}
+.ds-card-body {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--border);
+}
+.ds-card-family {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c8a96e;
+  margin-bottom: 4px;
+}
+.ds-card-name {
+  font-family: var(--font-playfair-display);
+  font-size: 0.95rem;
+  margin-bottom: 3px;
+  color: var(--foreground);
+}
+.ds-notes-btn {
+  margin-top: 8px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 24%, transparent);
+  background: transparent;
+  padding: 6px 10px;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--foreground) 76%, transparent);
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background 0.16s ease;
+}
+.ds-notes-btn:hover {
+  border-color: #c8a96e;
+  color: #8a6a39;
+  background: #f8f3ea;
+}
+.ds-card-notes {
+  display: grid;
+  gap: 2px;
+  font-size: 0.66rem;
+  color: color-mix(in oklab, var(--foreground) 58%, transparent);
+  line-height: 1.45;
+}
+.ds-card-notes p {
+  margin: 0;
+}
+.ds-card-notes b {
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+  font-weight: 600;
+}
+.ds-cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  min-height: 68px;
+  background: color-mix(in oklab, var(--beige) 45%, var(--background));
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  box-shadow: 0 -10px 28px -14px rgba(36, 20, 19, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 48px;
+  transform: translateY(110%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    visibility 0.24s ease;
+  will-change: transform, opacity;
+}
+.ds-cart-bar.up {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.ds-cb-pills {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.ds-cb-pill {
+  font-size: 0.62rem;
+  color: color-mix(in oklab, var(--foreground) 72%, transparent);
+  padding: 3px 10px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+  background: color-mix(in oklab, var(--background) 55%, transparent);
+  white-space: nowrap;
+  animation: popIn 0.2s ease both;
+}
+.ds-cb-status {
+  font-size: 0.7rem;
+  color: color-mix(in oklab, var(--foreground) 52%, transparent);
+  white-space: nowrap;
+}
+.ds-cb-status em {
+  color: #490004;
+  font-style: normal;
+  font-weight: 600;
+}
+.ds-cb-sep {
+  width: 1px;
+  height: 22px;
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
+  flex-shrink: 0;
+}
+.ds-cb-price {
+  font-family: var(--font-playfair-display);
+  font-size: 1.1rem;
+  color: #241413;
+  white-space: nowrap;
+}
+.ds-cb-price small {
+  font-family: var(--font-geist-sans);
+  font-size: 0.62rem;
+  color: color-mix(in oklab, var(--foreground) 48%, transparent);
+  margin-left: 4px;
+  text-transform: uppercase;
+}
+.ds-cb-btn {
+  height: 38px;
+  padding: 0 26px;
+  background: #490004;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-geist-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f5f4eb;
+  flex-shrink: 0;
+  transition:
+    background-color 0.18s,
+    opacity 0.18s,
+    transform 0.15s;
+}
+.ds-cb-btn:hover:not(:disabled) {
+  background: #5a0005;
+  transform: translateY(-1px);
+}
+.ds-cb-btn:disabled {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  color: color-mix(in oklab, var(--foreground) 38%, transparent);
+  cursor: default;
+}
+.ds-toast {
+  position: fixed;
+  top: 74px;
+  right: 20px;
+  z-index: 300;
+  background: var(--foreground);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.7rem;
+  padding: 9px 16px;
+  border-left: 2px solid #c8a96e;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.22s,
+    transform 0.22s;
+}
+.ds-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ds-empty {
+  border: 1px solid var(--border);
+  padding: 24px;
+  font-size: 0.85rem;
+  color: color-mix(in oklab, var(--foreground) 65%, transparent);
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (max-width: 980px) {
+  .ds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .ds-wrap {
+    padding: 36px 20px 165px;
+  }
+  .ds-page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .ds-price-block {
+    text-align: left;
+  }
+  .ds-cart-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+  }
+  .ds-cb-pills {
+    grid-column: 1 / -1;
+    flex: unset;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .ds-cb-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .ds-cb-status {
+    display: block;
+    grid-column: 1 / -1;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .ds-cb-sep {
+    display: none;
+  }
+  .ds-cb-price {
+    grid-column: 1;
+    justify-self: start;
+    font-size: 1rem;
+  }
+  .ds-cb-btn {
+    grid-column: 2;
+    justify-self: end;
+    min-width: 132px;
+    height: 40px;
+    padding: 0 18px;
+  }
+}
