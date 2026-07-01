@@ -34,7 +34,7 @@ export const useWishlistStore = create<WishlistState>()(
       has: (productId) => get().items.some((p) => p.id === productId),
     }),
     {
-      name: 'dimocenter-wishlist',
+      name: 'desire-wishlist',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ items: state.items }),
       skipHydration: true,

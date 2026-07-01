@@ -183,7 +183,7 @@ export const useCartStore = create<CartState>()(
       setIsCartOpen: (open) => set({ isCartOpen: open }),
     }),
     {
-      name: 'dimocenter-cart',
+      name: 'desire-cart',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         items: state.items,

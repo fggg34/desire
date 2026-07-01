@@ -1,4 +1,4 @@
-export const INTERNAL_REVIEW_EMAIL_DOMAIN = 'reviews.internal.dimocenter'
+export const INTERNAL_REVIEW_EMAIL_DOMAIN = 'reviews.internal.desire'
 
 export function isInternalReviewUserEmail(email: string | null | undefined): boolean {
   if (!email) return false

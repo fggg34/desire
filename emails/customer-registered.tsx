@@ -90,7 +90,7 @@ export function buildCustomerRegisteredEmailText(vars: CustomerRegisteredEmailVa
   return [
     `Mirë se vini, ${vars.firstName}!`,
     '',
-    'Llogaria juaj në Dimo Center është krijuar me sukses.',
+    'Llogaria juaj në Desire është krijuar me sukses.',
     `Email: ${vars.customerEmail}`,
     `Data e regjistrimit: ${vars.registrationDate}`,
     '',

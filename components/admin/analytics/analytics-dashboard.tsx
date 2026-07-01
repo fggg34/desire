@@ -17,6 +17,7 @@ import { AreaChart, Area, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid } fro
 import { TrendingUp, TrendingDown, DollarSign, ShoppingCart, Users, Package } from 'lucide-react'
 import { formatPrice } from '@/lib/admin/types'
 import { cn } from '@/lib/utils'
+import { ADMIN_PRIMARY_COLOR } from '@/lib/site'
 import { useId, useState } from 'react'
 
 export type SalesChartRow = { date: string; sales: number; orders: number }
@@ -46,7 +47,7 @@ export function AnalyticsChartsPanel({
             config={{
               sales: {
                 label: 'Sales',
-                color: '#0ea5e9',
+                color: ADMIN_PRIMARY_COLOR,
               },
             }}
             className="h-[300px]"
@@ -54,8 +55,8 @@ export function AnalyticsChartsPanel({
             <AreaChart data={salesData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
+                  <stop offset="5%" stopColor={ADMIN_PRIMARY_COLOR} stopOpacity={0.3} />
+                  <stop offset="95%" stopColor={ADMIN_PRIMARY_COLOR} stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -67,7 +68,7 @@ export function AnalyticsChartsPanel({
               <Area
                 type="monotone"
                 dataKey="sales"
-                stroke="#0ea5e9"
+                stroke={ADMIN_PRIMARY_COLOR}
                 strokeWidth={2}
                 fill={`url(#${gradId})`}
               />
@@ -86,7 +87,7 @@ export function AnalyticsChartsPanel({
             <ChartContainer
               config={{
                 completed: { label: 'Completed', color: '#22c55e' },
-                processing: { label: 'Processing', color: '#3b82f6' },
+                processing: { label: 'Processing', color: ADMIN_PRIMARY_COLOR },
                 pending: { label: 'Pending', color: '#eab308' },
                 refunded: { label: 'Refunded', color: '#ef4444' },
               }}

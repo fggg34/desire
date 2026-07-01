@@ -669,7 +669,7 @@ export function ProductDetail({ product, initialReviews }: ProductDetailProps) {
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <p className="text-[9px] uppercase tracking-[0.4em] text-[#7a6436]">
-                            Dimo Center
+                            Desire
                           </p>
                           <p className="mt-1 text-[9px] uppercase tracking-[0.32em] text-[#8a7340]">
                             Parfumeri · Est. 1997
@@ -913,7 +913,7 @@ export function ProductDetail({ product, initialReviews }: ProductDetailProps) {
             {isGiftCard ? (
               <div>
                 <span className="text-[10px] uppercase tracking-[0.3em] text-foreground/80">
-                  Dimo Center · Gift card
+                  Desire · Gift card
                 </span>
               </div>
             ) : (

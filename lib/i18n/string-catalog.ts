@@ -13,7 +13,7 @@ export type StringCatalogEntry = {
 }
 
 export const STRING_CATALOG: StringCatalogEntry[] = [
-  { key: 'sf.brand', category: 'Global', en: 'Dimo Center', sq: 'Dimo Center' },
+  { key: 'sf.brand', category: 'Global', en: 'Desire', sq: 'Desire' },
   {
     key: 'sf.common.loading',
     category: 'Global',
@@ -214,8 +214,8 @@ export const STRING_CATALOG: StringCatalogEntry[] = [
   {
     key: 'sf.account.guest_rewards_title',
     category: 'Account menu',
-    en: 'Dimo Center Rewards are waiting',
-    sq: 'Shpërblimet Dimo Center po ju presin',
+    en: 'Desire Rewards are waiting',
+    sq: 'Shpërblimet Desire po ju presin',
   },
   {
     key: 'sf.account.guest_rewards_1',
@@ -381,8 +381,8 @@ export const STRING_CATALOG: StringCatalogEntry[] = [
   {
     key: 'sf.pdp.reassurance_stores_sub',
     category: 'Product',
-    en: 'Dimo Center — perfumery expertise since 1998.',
-    sq: 'DimoCenter — ekspertizë në parfumeri që nga 1998.',
+    en: 'Desire — perfumery expertise since 1998.',
+    sq: 'Desire — ekspertizë në parfumeri që nga 1998.',
   },
   { key: 'sf.pdp.reviews', category: 'Product', en: 'Reviews', sq: 'Shqyrtime' },
   {
@@ -677,7 +677,7 @@ export const STRING_CATALOG: StringCatalogEntry[] = [
     en: 'Discover our full collection of niche and luxury fragrances, skincare and beauty curated for the modern connoisseur.',
     sq: 'Zbuloni koleksionin e plotë të parfumeve niçe dhe luksoze, kujdesit për lëkurën dhe bukurisë, të kuruara për shijen moderne.',
   },
-  { key: 'sf.shop.meta_title', category: 'Shop', en: 'Shop — Dimocenter', sq: 'Dyqani — Dimocenter' },
+  { key: 'sf.shop.meta_title', category: 'Shop', en: 'Shop — Desire', sq: 'Dyqani — Desire' },
   { key: 'sf.shop.search_separator', category: 'Shop', en: '·', sq: '·' },
 
   {
@@ -972,8 +972,8 @@ export const STRING_CATALOG: StringCatalogEntry[] = [
     key: 'sf.discovery.page.meta_title',
     category: 'Discovery set',
     description: 'Browser tab title for /discovery-set',
-    en: 'Discovery Set — Dimo Center',
-    sq: 'Set zbulimi — Dimo Center',
+    en: 'Discovery Set — Desire',
+    sq: 'Set zbulimi — Desire',
   },
   {
     key: 'sf.discovery.page.meta_description',
@@ -2328,7 +2328,7 @@ export const STRING_CATALOG: StringCatalogEntry[] = [
   { key: 'sf.auth.sign_in_title', category: 'Auth', en: 'Sign in', sq: 'Hyr' },
   { key: 'sf.auth.sign_in_sub', category: 'Auth', en: 'Welcome back.', sq: 'Mirë se erdhe sërish.' },
   { key: 'sf.auth.register_title', category: 'Auth', en: 'Create account', sq: 'Krijo llogari' },
-  { key: 'sf.auth.register_sub', category: 'Auth', en: 'Join Dimo Center in a few seconds.', sq: 'Bashkohu me Dimo Center në pak sekonda.' },
+  { key: 'sf.auth.register_sub', category: 'Auth', en: 'Join Desire in a few seconds.', sq: 'Bashkohu me Desire në pak sekonda.' },
   { key: 'sf.auth.email_label', category: 'Auth', en: 'Email', sq: 'Email' },
   { key: 'sf.auth.password_label', category: 'Auth', en: 'Password', sq: 'Fjalëkalimi' },
   { key: 'sf.auth.forgot_password', category: 'Auth', en: 'Forgot password?', sq: 'Harrove fjalëkalimin?' },

@@ -69,7 +69,7 @@ function parseItemRecipient(value: unknown): ItemGiftRecipient | null {
 
 async function generateUniqueGiftCode(tx: Prisma.TransactionClient): Promise<string> {
   for (let i = 0; i < 16; i++) {
-    const code = `DIMO-${crypto.randomBytes(5).toString('hex').toUpperCase()}`
+    const code = `DESIRE-${crypto.randomBytes(5).toString('hex').toUpperCase()}`
     const exists = await tx.giftCard.findUnique({ where: { code } })
     if (!exists) return code
   }

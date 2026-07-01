@@ -7,10 +7,10 @@ import { AdminHeader } from '@/components/admin/admin-header'
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   if (pathname === '/admin/login') {
-    return <div className="min-h-screen bg-background">{children}</div>
+    return <div className="admin-theme min-h-screen bg-background">{children}</div>
   }
   return (
-    <div className="flex min-h-0 overflow-hidden bg-background">
+    <div className="admin-theme flex min-h-0 overflow-hidden bg-background">
       <SidebarNav />
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <AdminHeader />

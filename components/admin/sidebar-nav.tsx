@@ -33,6 +33,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { SITE_NAME } from '@/lib/site'
 import { useState } from 'react'
 
 const navItems = [
@@ -87,7 +88,7 @@ export function SidebarNav() {
         <div className="flex h-16 items-center justify-between border-b px-4">
           {!collapsed && (
             <Link href="/admin" className="font-serif text-xl font-semibold tracking-tight">
-              Dimo Center
+              {SITE_NAME}
             </Link>
           )}
           <div className="ml-auto flex items-center gap-1">

@@ -35,7 +35,7 @@ export type HomepageSeoConfig = {
 }
 
 export const HOMEPAGE_SEO_DEFAULTS: HomepageSeoConfig = {
-  title: 'Dimo Center — Niche Perfumery & Luxury Skincare',
+  title: 'Desire — Niche Perfumery & Luxury Skincare',
   description:
     'Discover an exclusive curation of niche perfumes, luxury skincare, and premium beauty. Free shipping over €60.',
   image: '',

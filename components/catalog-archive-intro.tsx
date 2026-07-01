@@ -110,7 +110,7 @@ export function CatalogArchiveIntro({
             </div>
 
             <div className="flex flex-col leading-none" style={{ color: 'rgba(237, 235, 222, 0.92)' }}>
-              <span className="font-serif text-[10px] tracking-[0.42em]">DIMO</span>
+              <span className="font-serif text-[10px] tracking-[0.42em]">DESIRE</span>
               
               <span className="mt-1 font-serif text-[10px] tracking-[0.42em]">CENTER</span>
               <span

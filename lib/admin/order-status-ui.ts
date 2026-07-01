@@ -84,7 +84,7 @@ function badgeClassName(status: OrderStatus): string {
     case 'paid':
       return 'border-amber-200 bg-amber-50 text-amber-900'
     case 'processing':
-      return 'border-blue-200 bg-blue-50 text-blue-700'
+      return 'border-red-200 bg-red-50 text-[#cc002c]'
     case 'on-hold':
       return 'border-gray-200 bg-gray-50 text-gray-700'
     case 'completed':

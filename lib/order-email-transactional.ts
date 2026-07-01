@@ -62,7 +62,7 @@ function attachOrderEmailSocialPngs(
     const fp = path.join(dir, `${key}.png`)
     if (existsSync(fp)) {
       try {
-        const cid = `social-${key}@dimocenter.email`
+        const cid = `social-${key}@desire.email`
         attachments.push({
           filename: `${key}-social.png`,
           content: readFileSync(fp),

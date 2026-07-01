@@ -50,9 +50,9 @@ export type FirstOrderLoginPopupConfig = {
 export const FIRST_ORDER_LOGIN_POPUP_DEFAULTS: FirstOrderLoginPopupConfig = {
   popupHeadline: '10% off your first order',
   popupDescription:
-    'Welcome to Dimo Center. Your welcome saving is ready—we apply it automatically at checkout. No code needed.',
+    'Welcome to Desire. Your welcome saving is ready—we apply it automatically at checkout. No code needed.',
   popupMessage:
-    'Welcome to Dimo Center. Your welcome saving is ready—we apply it automatically at checkout. No code needed.',
+    'Welcome to Desire. Your welcome saving is ready—we apply it automatically at checkout. No code needed.',
   eligibilitySectionTitle: 'What this offer applies to',
   includedLabel: 'Designer perfumes',
   includedDetail:

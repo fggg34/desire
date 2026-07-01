@@ -3,7 +3,7 @@ import { absoluteUrl, publicSiteBaseUrl } from '@/lib/storefront-url'
 
 /** Canonical storefront origin for metadataBase, sitemaps, and JSON-LD. */
 export function getStorefrontOrigin(): string {
-  return publicSiteBaseUrl() || 'https://dimocenter.al'
+  return publicSiteBaseUrl() || 'https://desire.al'
 }
 
 export function getMetadataBase(): URL {
@@ -11,7 +11,7 @@ export function getMetadataBase(): URL {
   try {
     return new URL(origin.endsWith('/') ? origin : `${origin}/`)
   } catch {
-    return new URL('https://dimocenter.al/')
+    return new URL('https://desire.al/')
   }
 }
 

@@ -26,48 +26,48 @@ const STRUCTURED_PAGE_PRESETS: {
   {
     slug: 'about',
     title: 'Our Story',
-    metaTitle: `Rreth nesh — Dimo Center`,
-    metaDescription: 'Dimo Center — parfumeri dhe kozmetikë me prestigj.',
+    metaTitle: `Rreth nesh — Desire`,
+    metaDescription: 'Desire — parfumeri dhe kozmetikë me prestigj.',
   },
   {
     slug: 'shipping',
     title: 'Dërgesat dhe kthimet (faqe)',
-    metaTitle: 'Dërgesat dhe kthimet — Dimo Center',
+    metaTitle: 'Dërgesat dhe kthimet — Desire',
     metaDescription:
       'Dërgesë brenda 24 orëve në Tiranë, 72 orë në gjithë vendin. Transport falas mbi 9.500 Lek. Paketim i sigurt për parfume luksoze. Udhëzues i qartë për kthime.',
   },
   {
     slug: 'payment',
     title: 'Mënyrat e pagesës (faqe)',
-    metaTitle: 'Mënyrat e pagesës — Dimo Center',
+    metaTitle: 'Mënyrat e pagesës — Desire',
     metaDescription:
       'Blerje të sigurta me pagesë në dorëzim. Zgjidhje digitale në zhvillim. Privatësi dhe kujdes për të dhënat tuaja.',
   },
   {
     slug: 'faq',
     title: 'Pyetje të shpeshta (faqe)',
-    metaTitle: 'Pyetje të shpeshta — Dimo Center',
+    metaTitle: 'Pyetje të shpeshta — Desire',
     metaDescription:
-      'Përgjigje të shkurtra për porositë, dërgesat, pagesat, mostrat dhe kthimet në Dimo Center — parfumeri dhe kozmetikë origjinale.',
+      'Përgjigje të shkurtra për porositë, dërgesat, pagesat, mostrat dhe kthimet në Desire — parfumeri dhe kozmetikë origjinale.',
   },
   {
     slug: 'blog',
     title: 'Hapësira jonë magjike (blog)',
-    metaTitle: 'Hapësira jonë magjike — Dimo Center',
+    metaTitle: 'Hapësira jonë magjike — Desire',
     metaDescription:
-      'Revista e aromave: udhëzime, zbulime niche, histori dhe sezone. Dimo Center — lexim sensorial dhe ekspertizë.',
+      'Revista e aromave: udhëzime, zbulime niche, histori dhe sezone. Desire — lexim sensorial dhe ekspertizë.',
   },
   {
     slug: 'stores',
     title: 'Our Boutiques',
-    metaTitle: 'Our boutiques — Dimo Center',
+    metaTitle: 'Our boutiques — Desire',
     metaDescription:
       'Visit our boutiques for private consultations, exclusive launches and the full library of maisons.',
   },
   {
     slug: 'contact',
     title: 'Contact',
-    metaTitle: 'Contact — Dimo Center',
+    metaTitle: 'Contact — Desire',
     metaDescription:
       'Write to the concierge, visit the boutique, or reach us on social. We read everything and reply within one working day.',
   },

@@ -23,7 +23,7 @@ import {
 } from '@/lib/first-order-login-toast'
 import type { FirstOrderLoginPopupConfig } from '@/lib/first-order-login-popup-config'
 
-/** Brand palette — Dimo Center */
+/** Brand palette — Desire */
 const PREMIUM_WHITE = '#f5f4eb'
 const CHILEAN_HEATH = '#fffbe6'
 const SHINGLE_FAWN = '#664b30'

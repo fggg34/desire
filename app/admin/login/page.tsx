@@ -50,7 +50,7 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen flex-col items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="font-serif text-2xl">Admin sign in</CardTitle>
+          <CardTitle className="font-serif text-2xl">Desire Admin</CardTitle>
           <CardDescription>Use your admin email and password to continue.</CardDescription>
         </CardHeader>
         <form onSubmit={onSubmit}>

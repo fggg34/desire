@@ -27,7 +27,7 @@ function escapeHtml(s: string): string {
     .replace(/"/g, '&quot;')
 }
 
-/** Dimo Center order confirmation email — inline-safe hex (email clients). */
+/** Desire order confirmation email — inline-safe hex (email clients). */
 const ORDER_EMAIL = {
   pageBg: '#F5F4EB',
   dark: '#241413',
@@ -61,7 +61,7 @@ function attachOrderEmailSocialPngs(attachments: Mail.Attachment[], siteUrl: str
     const fp = path.join(dir, `${key}.png`)
     if (existsSync(fp)) {
       try {
-        const cid = `social-${key}@dimocenter.email`
+        const cid = `social-${key}@desire.email`
         attachments.push({
           filename: `${key}-social.png`,
           content: readFileSync(fp),
@@ -515,7 +515,7 @@ async function fetchImageAsBuffer(
       signal: controller.signal,
       redirect: 'follow',
       headers: {
-        'User-Agent': 'DimoCenterMailer/1.0',
+        'User-Agent': 'DesireMailer/1.0',
         /** Prefer raster formats email clients decode reliably (avoid WebP-first negotiation). */
         Accept: 'image/jpeg,image/png,image/gif,image/apng,image/webp;q=0.5,image/avif;q=0.4,*/*;q=0.1',
       },
@@ -734,7 +734,7 @@ async function buildCustomerOrderConfirmationHtml(
       bytes.contentType,
       sourceUrl
     )
-    const cid = `product-${productId}@order.dimocenter`
+    const cid = `product-${productId}@order.desire`
     attachments.push({
       filename: `${productId}.${normalized.fileExt}`,
       content: normalized.content,
@@ -1352,13 +1352,13 @@ function formatGiftCardAmountDigits(n: number): string {
 
 function giftCardEmailSiteLink(shopUrl: string): { href: string; label: string } {
   const raw = shopUrl.trim()
-  if (!raw) return { href: 'https://dimocenter.al', label: 'dimocenter.al' }
+  if (!raw) return { href: 'https://desire.al', label: 'desire.al' }
   try {
     const url = /^https?:\/\//i.test(raw) ? new URL(raw) : new URL(`https://${raw}`)
     const host = url.hostname.replace(/^www\./i, '')
-    return { href: url.origin, label: host || 'dimocenter.al' }
+    return { href: url.origin, label: host || 'desire.al' }
   } catch {
-    return { href: 'https://dimocenter.al', label: 'dimocenter.al' }
+    return { href: 'https://desire.al', label: 'desire.al' }
   }
 }
 
@@ -1427,7 +1427,7 @@ function buildGiftCardEmailHtml(
   const currencyLbl = escapeHtml(copy['html.lux.currency_label'] ?? 'Lek')
   const codesHeadingSingle = escapeHtml(copy['html.lux.codes_heading_one'] ?? 'Gift code')
   const checkoutHint = escapeHtml(copy['html.lux.checkout_hint'] ?? '')
-  const quoteSignoff = escapeHtml((fromName || storeName || 'Dimo Center').trim())
+  const quoteSignoff = escapeHtml((fromName || storeName || 'Desire').trim())
   const { href: shopHrefNorm, label: siteHostLbl } = giftCardEmailSiteLink(shopUrl)
   const siteHostEscaped = escapeHtml(siteHostLbl)
   const shopHrefEscaped = escapeHtml(shopHrefNorm)
@@ -1587,7 +1587,7 @@ export async function sendGiftCardEmail(
     return { ok: false, error: 'Recipient email is missing.' }
   }
 
-  const storeName = process.env.SMTP_FROM_NAME?.trim() || 'Dimo Center'
+  const storeName = process.env.SMTP_FROM_NAME?.trim() || 'Desire'
   const branding = await loadEmailBranding()
   const base = branding.siteUrl.replace(/\/+$/, '')
   const shopUrl = base !== '' ? `${base}/shop` : ''
@@ -1890,7 +1890,7 @@ export async function sendEmailTemplateTest(
             orderNumber: 'TEST-GC-001',
             lines: [
               {
-                code: 'DIMO-TEST12ABCDE',
+                code: 'DESIRE-TEST12ABCDE',
                 amount: 5000,
                 productName: 'Gift card (email test)',
               },
@@ -1899,7 +1899,7 @@ export async function sendEmailTemplateTest(
               firstName: 'Jamie',
               lastName: 'Recipient',
               message: 'Enjoy something wonderful — this is a test from Email translations.',
-              fromName: 'Dimo Center (test sender)',
+              fromName: 'Desire (test sender)',
             },
           },
           { subjectPrefix: TEST_SUBJECT_PREFIX }

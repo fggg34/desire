@@ -28,7 +28,7 @@ export default async function AdminUsersPage() {
       <div>
         <h1 className="font-serif text-2xl font-semibold tracking-tight">Admin users</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Manage who can sign in to the Dimo Center admin panel. These accounts are separate from
+          Manage who can sign in to the Desire admin panel. These accounts are separate from
           storefront customers.
         </p>
       </div>

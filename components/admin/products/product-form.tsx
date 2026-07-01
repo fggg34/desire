@@ -600,7 +600,7 @@ export function ProductForm({ product, categories, brands, attributes }: Product
                           id="gc-name"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          placeholder="e.g. Dimo Center Gift Card"
+                          placeholder="e.g. Desire Gift Card"
                           required
                         />
                       </div>

@@ -4,7 +4,7 @@ import { hashPassword } from '../lib/auth'
 const prisma = new PrismaClient()
 
 async function main() {
-  const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@dimo.local'
+  const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@desire.local'
   const adminPassword = process.env.ADMIN_PASSWORD ?? 'admin123'
   const passwordHash = await hashPassword(adminPassword)
   await prisma.adminUser.upsert({

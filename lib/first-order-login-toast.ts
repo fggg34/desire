@@ -1,5 +1,5 @@
 /** SessionStorage key: show first-order welcome toast once after credentials login/register. */
-export const FIRST_ORDER_LOGIN_TOAST_STORAGE_KEY = 'dimocenter_show_first_order_login_toast'
+export const FIRST_ORDER_LOGIN_TOAST_STORAGE_KEY = 'desire_show_first_order_login_toast'
 
 export function markFirstOrderLoginToastPending(): void {
   if (typeof window === 'undefined') return

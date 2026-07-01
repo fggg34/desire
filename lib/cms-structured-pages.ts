@@ -179,7 +179,7 @@ export type FaqStructured = {
 export const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   {
     q: 'A janë të gjitha produktet origjinale?',
-    a: 'Po. Dimo Center punon vetëm me brende të autorizuara dhe kanale zyrtare distribucioni. Çdo artikull që shihni në faqe përputhet me standardet e dyqanit tonë fizik.',
+    a: 'Po. Desire punon vetëm me brende të autorizuara dhe kanale zyrtare distribucioni. Çdo artikull që shihni në faqe përputhet me standardet e dyqanit tonë fizik.',
   },
   {
     q: 'Si funksionon pagesa për porositë online?',
@@ -211,7 +211,7 @@ export const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'A ofroni këshillim për zgjedhjen e parfumit?',
-    a: 'Po. Ekipi ynë në dyqan dhe përmes kanaleve të kontaktit mund t’ju ndihmë me nota, përdorim dhe sezon. Mos hezitoni të na shkruani — këshillimi është pjesë e ADN-së së Dimo Center.',
+    a: 'Po. Ekipi ynë në dyqan dhe përmes kanaleve të kontaktit mund t’ju ndihmë me nota, përdorim dhe sezon. Mos hezitoni të na shkruani — këshillimi është pjesë e ADN-së së Desire.',
   },
   {
     q: 'Ku mund të lexoj më hollësisht për dërgesa, pagesa dhe kthime?',
@@ -231,7 +231,7 @@ export const DEFAULT_FAQ_STRUCTURED: FaqStructured = {
   openingHoursLines: ['Hënë — Premte 9:00–21:00', 'Shtunë 10:00–19:00'],
   getInTouchTitle: 'Na kontaktoni',
   phone: '+355 69 000 0000',
-  email: 'info@dimocenter.al',
+  email: 'info@desire.al',
   followUsTitle: 'Na ndiqni',
   socialLinks: [
     { label: 'Instagram', href: 'https://www.instagram.com/' },
@@ -491,7 +491,7 @@ export const DEFAULT_ABOUT_SPLITS: AboutSplitSection[] = [
     body:
       'The House of Guerlain has been driven since its beginnings by a resolutely contemporary spirit and has built itself with an absolute obsession: to be at the cutting edge and avant-garde and to show the way to Beauty. Its nearly two centuries of history are proof of this.',
     imageSrc: '/uploads/HeroBanner_HP_1920x1080_2_e7fce72a-da72-4488-af8c-b9bef8c8fe01.webp',
-    imageAlt: 'Dimo Center — vizioni ynë',
+    imageAlt: 'Desire — vizioni ynë',
     ctaLabel: 'Discover the history',
     ctaHref: '#',
     imageColumn: 'first',
@@ -502,7 +502,7 @@ export const DEFAULT_ABOUT_SPLITS: AboutSplitSection[] = [
     body:
       'The House of Guerlain is above all a House of creation and creators. Since 1828, five generations have succeeded one another and produced timeless beauty creations.',
     imageSrc: '/uploads/HeroBanner_HP_1920x1080_2_e7fce72a-da72-4488-af8c-b9bef8c8fe01.webp',
-    imageAlt: 'Dimo Center — creators',
+    imageAlt: 'Desire — creators',
     ctaLabel: 'Discover the creators',
     ctaHref: '#',
     imageColumn: 'second',
@@ -513,7 +513,7 @@ export const DEFAULT_ABOUT_SPLITS: AboutSplitSection[] = [
     body:
       'From one generation to the next, savoir-faire is passed on with precision and passion. Each creation reflects a commitment to excellence, crafted to endure beyond trends.',
     imageSrc: '/uploads/HeroBanner_HP_1920x1080_2_e7fce72a-da72-4488-af8c-b9bef8c8fe01.webp',
-    imageAlt: 'Dimo Center — transmission',
+    imageAlt: 'Desire — transmission',
     ctaLabel: 'Discover the savoir-faire',
     ctaHref: '#',
     imageColumn: 'first',
@@ -524,7 +524,7 @@ export const DEFAULT_ABOUT_SPLITS: AboutSplitSection[] = [
     body:
       'Heritage techniques meet modern innovation to shape every formula, texture and scent. This duality of craft and progress defines the spirit of the House.',
     imageSrc: '/uploads/HeroBanner_HP_1920x1080_2_e7fce72a-da72-4488-af8c-b9bef8c8fe01.webp',
-    imageAlt: 'Dimo Center — craft',
+    imageAlt: 'Desire — craft',
     ctaLabel: 'Discover the craft',
     ctaHref: '#',
     imageColumn: 'second',
@@ -541,7 +541,7 @@ export const DEFAULT_ABOUT_STRUCTURED: AboutStructured = {
     'Hapësira ku tradita dhe arti i parfumit takohen — një përshkrim i shkurtër do të plotësohet këtu me zërin tuaj, në të njëjtin frymëzim vizual dhe emocional si kjo hyrje.',
   metiersHeading: 'Follow us on Instagram',
   metiersLead:
-    'Discover the latest from Dimo Center — beauty tips, new arrivals, and behind-the-scenes moments from our team.',
+    'Discover the latest from Desire — beauty tips, new arrivals, and behind-the-scenes moments from our team.',
   splits: DEFAULT_ABOUT_SPLITS.map((s) => ({ ...s })),
 }
 
@@ -767,7 +767,7 @@ export const DEFAULT_BLOG_JOURNAL_STRUCTURED: BlogJournalStructured = {
   newsletterEyebrow: 'Rrjeti ynë i lexuesve',
   newsletterTitle: 'Një ftesë, jo një njoftim',
   newsletterLead:
-    'Bashkohuni me një komunitet të vogël që merr fillimisht histori aromash, përzgjedhje të kuruar dhe momente të rezervuara nga Dimo Center — pa zhurmë, me respekt për kutinë tuaj.',
+    'Bashkohuni me një komunitet të vogël që merr fillimisht histori aromash, përzgjedhje të kuruar dhe momente të rezervuara nga Desire — pa zhurmë, me respekt për kutinë tuaj.',
   newsletterPlaceholder: 'Adresa juaj e email-it',
   newsletterButton: 'Hyr në listë',
 }

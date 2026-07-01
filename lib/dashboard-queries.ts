@@ -1,3 +1,4 @@
+import { ADMIN_PRIMARY_COLOR } from '@/lib/site'
 import { prisma } from '@/lib/prisma'
 import { prismaOrderToAdmin } from '@/lib/order-mapper'
 import { subDays, startOfDay } from 'date-fns'
@@ -207,7 +208,7 @@ export async function getOrderStatusCounts() {
   return [
     { name: 'Completed', value: map.get('completed') ?? 0, color: '#22c55e' },
     { name: 'Delivered', value: map.get('delivered') ?? 0, color: '#059669' },
-    { name: 'Processing', value: map.get('processing') ?? 0, color: '#3b82f6' },
+    { name: 'Processing', value: map.get('processing') ?? 0, color: ADMIN_PRIMARY_COLOR },
     { name: 'Pending', value: map.get('pending') ?? 0, color: '#eab308' },
     { name: 'Cancelled', value: map.get('cancelled') ?? 0, color: '#ef4444' },
   ].filter((x) => x.value > 0)

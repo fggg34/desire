@@ -31,7 +31,7 @@ import { SITE_NAME } from '@/lib/site'
 export function SettingsForm() {
   // Store settings
   const [storeName, setStoreName] = useState(SITE_NAME)
-  const [storeEmail, setStoreEmail] = useState('contact@dimocenter.al')
+  const [storeEmail, setStoreEmail] = useState('contact@desire.al')
   const [storePhone, setStorePhone] = useState('+1 (555) 000-0000')
   const [storeAddress, setStoreAddress] = useState('123 Fragrance Avenue, Paris, France')
   

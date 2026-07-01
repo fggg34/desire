@@ -15,7 +15,7 @@ import { absoluteStorefrontPath } from '@/lib/seo/site-url'
 
 export const dynamic = 'force-dynamic'
 
-const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL?.trim() || 'info@dimocenter.al'
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL?.trim() || 'info@desire.al'
 
 function escapeHtml(s: string): string {
   return s
